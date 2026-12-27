@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pt
+*.pth
+/data/
+/outputs/
+*.log
+.env
+*.key
+*pass[w]ord*

@@ -1,0 +1,91 @@
+{
+  "cpu_tests": 7,
+  "strict_checkpoint_datasets": [
+    "COCO2017",
+    "PASCAL VOC",
+    "BIG"
+  ],
+  "state_dict_keys": 101,
+  "gpu": {
+    "exact_parity": true,
+    "samples": 2,
+    "phase_a_backward": true,
+    "phase_b_backward": true,
+    "deferred_exact_parity": true,
+    "deferred_child_encodes": 12,
+    "total_samples": 3,
+    "upstream_core_exact_parity": true
+  },
+  "cli": [
+    {
+      "tool": "tools/eval.py",
+      "returncode": 0
+    },
+    {
+      "tool": "tools/infer.py",
+      "returncode": 0
+    },
+    {
+      "tool": "tools/train_phase_a.py",
+      "returncode": 0
+    },
+    {
+      "tool": "tools/train_phase_b.py",
+      "returncode": 0
+    }
+  ],
+  "evaluation_variants": {
+    "Full": {
+      "ok": true,
+      "children": 0
+    },
+    "B2": {
+      "ok": true,
+      "children": 0
+    },
+    "B3": {
+      "ok": true,
+      "children": 0
+    },
+    "A1": {
+      "ok": true,
+      "children": 0
+    },
+    "A2": {
+      "ok": true,
+      "children": 0
+    },
+    "A3": {
+      "ok": true,
+      "children": 0
+    },
+    "A4": {
+      "ok": true,
+      "children": 0
+    },
+    "A5": {
+      "ok": true,
+      "children": 0
+    },
+    "A6": {
+      "ok": true,
+      "children": 0
+    },
+    "A7": {
+      "ok": true,
+      "children": 0
+    },
+    "A8": {
+      "ok": true,
+      "children": 0
+    },
+    "A9": {
+      "ok": true,
+      "children": 0
+    },
+    "neighbor_wake": {
+      "ok": true
+    }
+  },
+  "scope": "Smoke validation on real samples and short training runs; full benchmarks were not rerun."
+}

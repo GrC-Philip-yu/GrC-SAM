@@ -1,0 +1,69 @@
+seed: 42
+local_channels: 64
+local_grid: 32
+eta_initial: 0.11920292202211755
+max_depth: 3
+defer_budget: null
+fine_chunk_size: null
+static_observation_cache: false
+defer_work_cost:
+  unit: CU_CHILD_S16_MAC2
+  calibrated: true
+  calibration_kind: LIGHTWEIGHT_CHILD_FLOPCOUNTERMODE_20261226
+  quality_calibrated: false
+  scale: 1.0e-05
+  per_child_by_depth:
+    '1':
+      encoder: 0.06222014
+      fine_evidence_s16: 0.99765768
+    '2':
+      encoder: 0.06222014
+      fine_evidence_s16: 0.99765768
+    '3':
+      encoder: 0.06222014
+      fine_evidence_s16: 0.99765768
+  binding:
+    source_manifest_sha256: d2cb340d1efb9c3bf4ad246e3b0e445b61770a85801b60e2c964111b400421a2
+    accounting_sha256: 75247b31f62a9916539f41deac462fc1005289b7c7d9b255573e241c5c5bd92a
+    parent_checkpoint_sha256: 2b60176afbb2dbd988791c99da07c1edf6d5de1207102b2743feb7ff139f9bb6
+    reference_CU_FLOPs: 3653156864
+    counting_scope: MAC_DOMINANT_FLOPS_MUL_ADD_2
+memory_frames: 2
+halo_fraction: 0.5
+minimum_halo_pixels: 2
+fn_cost: 1.0
+fp_cost: 1.0
+compute_cost_unit: EXPLICIT_WORK_PROFILE_REQUIRED
+compute_cost_mode: four_children_compute_work_not_elapsed_seconds
+risk_tolerance: 1.0e-08
+softmin_temperature: 0.001
+lambda_evidence: 1.0
+lambda_final_mask: 1.0
+loss_probability_epsilon: 1.0e-06
+root_query_primary: 8
+root_query_fallback: 16
+child_query_side: 16
+child_crop_ratio: 4
+summary_grid: 8
+summary_epsilon: 1.0e-06
+summary_alpha_initial: 0.1
+activation_checkpointing: false
+sam2_checkpoint: ${SAM2_CHECKPOINT}
+sam2_config: configs/sam2.1/sam2.1_hiera_l.yaml
+expected_frozen_sam2_parameter_tensors: 902
+repair_contract: roundwise-softmask-decoupled
+freeze_locator_in_phase_b: true
+training_mask_contract: soft_r_owner
+terminal_memory_policy: mask_only_after_last_round
+evaluation_fine_chunk_size: 16
+use_residual_defer_risk: true
+child_boundary_loss_bonus: 2.0
+child_residual_l2_weight: 0.01
+residual_risk_loss_weight: 0.5
+rem_bias: -2.197225
+version: GrC-SAM
+training:
+  epochs: 5
+  lr_old: 0.0001
+  lr_new: 0.0002
+  warmup: 20
