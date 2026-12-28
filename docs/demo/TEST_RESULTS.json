@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "cpu_checks": 22,
+  "checks": [
+    {
+      "name": "Eight real saved examples",
+      "status": "PASS"
+    },
+    {
+      "name": "Dataset coverage",
+      "status": "PASS"
+    },
+    {
+      "name": "Failure example is retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Initial example loaded",
+      "status": "PASS"
+    },
+    {
+      "name": "Mask canvas draws actual assets",
+      "status": "PASS"
+    },
+    {
+      "name": "Published example IoUs displayed",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing trace not fabricated",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing trace disclosed in viewer",
+      "status": "PASS"
+    },
+    {
+      "name": "Dataset filtering selects matching case",
+      "status": "PASS"
+    },
+    {
+      "name": "BIG native / preview scale disclosed",
+      "status": "PASS"
+    },
+    {
+      "name": "Real decision trace available",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual child levels populated",
+      "status": "PASS"
+    },
+    {
+      "name": "Level selection uses selected trace depth",
+      "status": "PASS"
+    },
+    {
+      "name": "Comparison slider updates divider",
+      "status": "PASS"
+    },
+    {
+      "name": "Full-image fit toggle updates state",
+      "status": "PASS"
+    },
+    {
+      "name": "All four repair categories rendered",
+      "status": "PASS"
+    },
+    {
+      "name": "Method navigation works",
+      "status": "PASS"
+    },
+    {
+      "name": "Current vector architecture used",
+      "status": "PASS"
+    },
+    {
+      "name": "VOC zero-shot caveat preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Benchmark values match manuscript",
+      "status": "PASS"
+    },
+    {
+      "name": "Evidence JSON download works",
+      "status": "PASS"
+    },
+    {
+      "name": "All saved asset references exist",
+      "status": "PASS"
+    }
+  ],
+  "browser_visual_qa": "NOT_RUN: Browser plugin returned no available browsers",
+  "model_loads": 0,
+  "gpu_calls": 0,
+  "source_model_modifications": 0
+}
