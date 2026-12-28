@@ -48,8 +48,8 @@
       "traceAvailable": false,
       "countsByLevel": {},
       "counters": {},
-      "provenance": "artifacts/grc_sam_p1_optionb_20261226/vis_bundle/PASCAL_VOC/2007_002427_inst2",
-      "operatingPoint": "Saved qualitative run; not a live inference or lambda sweep."
+      "provenance": "PASCAL VOC 2012 / 2007_002427_inst2",
+      "operatingPoint": "PASCAL VOC 2012, qualitative evaluation export; sample lambda unrecorded."
     },
     {
       "id": "train_000000219894_1102408",
@@ -99,8 +99,8 @@
       "traceAvailable": false,
       "countsByLevel": {},
       "counters": {},
-      "provenance": "artifacts/grc_sam_p1_optionb_20261226/vis_bundle/COCO2017/train_000000219894_1102408",
-      "operatingPoint": "Saved qualitative run; not a live inference or lambda sweep."
+      "provenance": "COCO2017 / train_000000219894_1102408",
+      "operatingPoint": "COCO2017, qualitative evaluation export; sample lambda unrecorded."
     },
     {
       "id": "train_000000188184_1078975",
@@ -1610,8 +1610,8 @@
         "child_encodes": 16,
         "delta_encoder_calls": 36
       },
-      "provenance": "artifacts/grc_sam_p1_optionb_20261226/vis_bundle/COCO2017/train_000000188184_1078975",
-      "operatingPoint": "Saved qualitative run; not a live inference or lambda sweep."
+      "provenance": "COCO2017 / train_000000188184_1078975",
+      "operatingPoint": "COCO2017, qualitative evaluation export; sample lambda unrecorded."
     },
     {
       "id": "train_000000019022_104101",
@@ -1661,8 +1661,8 @@
       "traceAvailable": false,
       "countsByLevel": {},
       "counters": {},
-      "provenance": "artifacts/grc_sam_p1_optionb_20261226/vis_bundle/COCO2017/train_000000019022_104101",
-      "operatingPoint": "Saved qualitative run; not a live inference or lambda sweep."
+      "provenance": "COCO2017 / train_000000019022_104101",
+      "operatingPoint": "COCO2017, qualitative evaluation export; sample lambda unrecorded."
     },
     {
       "id": "2007_001154_inst1",
@@ -1712,8 +1712,8 @@
       "traceAvailable": false,
       "countsByLevel": {},
       "counters": {},
-      "provenance": "artifacts/grc_sam_p1_optionb_20261226/vis_bundle/PASCAL_VOC/2007_001154_inst1",
-      "operatingPoint": "Saved qualitative run; not a live inference or lambda sweep."
+      "provenance": "PASCAL VOC 2012 / 2007_001154_inst1",
+      "operatingPoint": "PASCAL VOC 2012, qualitative evaluation export; sample lambda unrecorded."
     },
     {
       "id": "4982019059_08cbd87a53_o_inst1",
@@ -28013,8 +28013,8 @@
         "child_encodes": 712,
         "delta_encoder_calls": 427
       },
-      "provenance": "artifacts/grc_sam_p1_optionb_20261226/vis_bundle/BIG_FT/4982019059_08cbd87a53_o_inst1",
-      "operatingPoint": "Saved qualitative run; not a live inference or lambda sweep."
+      "provenance": "BIG / 4982019059_08cbd87a53_o_inst1",
+      "operatingPoint": "BIG (FT), qualitative evaluation export; sample lambda unrecorded."
     },
     {
       "id": "train_000000394404_2150720",
@@ -29609,8 +29609,8 @@
         "child_encodes": 12,
         "delta_encoder_calls": 47
       },
-      "provenance": "artifacts/grc_sam_p1_optionb_20261226/vis_bundle/COCO2017/train_000000394404_2150720",
-      "operatingPoint": "Saved qualitative run; not a live inference or lambda sweep."
+      "provenance": "COCO2017 / train_000000394404_2150720",
+      "operatingPoint": "COCO2017, qualitative evaluation export; sample lambda unrecorded."
     },
     {
       "id": "train_000000004442_319438",
@@ -42643,8 +42643,8 @@
         "child_encodes": 392,
         "delta_encoder_calls": 103
       },
-      "provenance": "artifacts/grc_sam_p1_optionb_20261226/vis_bundle/COCO2017/train_000000004442_319438",
-      "operatingPoint": "Saved qualitative run; not a live inference or lambda sweep."
+      "provenance": "COCO2017 / train_000000004442_319438",
+      "operatingPoint": "COCO2017, qualitative evaluation export; sample lambda unrecorded."
     }
   ],
   "paper": "assets/paper.pdf",

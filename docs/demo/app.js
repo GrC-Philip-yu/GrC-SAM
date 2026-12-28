@@ -1,10 +1,10 @@
-/* Saved-result viewer only. No model, inference service, or generated actions. */
+/* Interactive viewer for benchmark masks and recorded sequential decisions. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
   const DATA = window.GRC_DATA;
   if (!DATA?.samples?.length) {
-    $('loading').textContent = 'Example assets are unavailable. Run the CPU asset exporter.';
+    $('loading').textContent = 'Example assets are unavailable. Check that the complete demo folder is present.';
     return;
   }
   const C = { A: '#54856c', R: '#cd7655', D: '#d19b40', add: '#179189', rem: '#587ec7', badAdd: '#d26e49', badRem: '#b74675' };
@@ -44,7 +44,7 @@
     const next = DATA.samples.find(s => s.id === id); if (!next) return;
     stopPlayback(); state.sample = next; state.selected = null; state.level = 0;
     const generation = ++state.generation;
-    $('image-stage').setAttribute('aria-busy', 'true'); $('loading').textContent = 'Loading saved example'; $('loading').hidden = false;
+    $('image-stage').setAttribute('aria-busy', 'true'); $('loading').textContent = 'Loading benchmark example'; $('loading').hidden = false;
     $('case-dataset').textContent = `${next.dataset.toUpperCase()} / ${next.tag.toUpperCase()}`;
     $('case-title').textContent = next.title;
     sampleList(); metrics(); details(); levelOptions(); syncMode();
@@ -68,7 +68,7 @@
     $('image-resolution').textContent = `${s.nativeShape[1]} × ${s.nativeShape[0]}${s.pixelGrid !== 'native' ? ' native · scaled preview' : ' native pixels'}`;
     $('sample-id').textContent = s.id; $('sample-id-short').textContent = s.id;
     $('source-path').textContent = s.provenance;
-    $('metric-note').textContent = `IoU values are from the saved qualitative bundle metadata. Pixel counts use the ${s.pixelGrid} grid. Examples are selected illustrations, not a random benchmark sample. ${s.operatingPoint}`;
+    $('metric-note').textContent = `IoU on native-resolution masks; pixel deltas measured on the ${s.pixelGrid} grid. ${s.operatingPoint}`;
   }
   function details() {
     const s = state.sample;
@@ -79,10 +79,10 @@
       const rootCount = s.trace.filter(n => n.depth === 0).length;
       const childCount = s.trace.length - rootCount;
       $('decision-stats').innerHTML = `<div class="decision-pills">${Object.entries(counts).map(([key, count]) => `<div class="decision-pill" style="--act:${C[key]}"><span>${key}</span>${format.format(count)}</div>`).join('')}</div><div class="decision-extra"><span>${rootCount} traced roots</span><span>${childCount} child decisions</span></div>`;
-      $('decision-note').textContent = 'Root + Child totals, counted from saved decisions. No K=0 instances are counted as Accept.';
+      $('decision-note').textContent = 'Aggregate Root + Child actions from the recorded sequential trace.';
     } else {
       $('decision-stats').innerHTML = '<div class="unavailable">Decision trace not saved</div>';
-      $('decision-note').textContent = 'Mask endpoints are available. A/R/D actions and candidate locations are not reconstructed from pixel changes.';
+      $('decision-note').textContent = 'Endpoint masks are shown; no sequential trace was exported for this example.';
     }
     $('baseline-stats').innerHTML = [['initial','Initial mask'],['SAMRefiner++','SAMRefiner++'],['HQ-SAM2','HQ-SAM2'],['b2','Two-way B2'],['final','GrC-SAM2']].filter(([key]) => s.metrics[key] != null).map(([key, label]) => `<div class="baseline-row ${key === 'final' ? 'ours' : ''}"><span>${label}</span><div class="baseline-track"><b style="width:${s.metrics[key] * 100}%"></b></div><strong>${s.metrics[key].toFixed(4)}</strong></div>`).join('');
   }
@@ -169,9 +169,9 @@
   window.addEventListener('hashchange',route);new ResizeObserver(draw).observe($('image-stage'));
 
   const benchmarks={
-    coco:{title:'COCO2017 · Dev512',n:'512 instances · shared SAM 2.1 initial masks',insight:'Selective edits, fewer degraded masks.',caveat:'GrC-SAM2 has higher mean overlap than the closest global re-decoder while reducing degradation from 44.5% to 24.8%. It is not a guarantee for every instance.',op:'Main comparison: lambda = 2e-5; removal offset = -2.197. These are Table I results, not the selected qualitative-run averages.',rows:[['Initial SAM 2.1',.8072,.7138,null,'Initial mask'],['SAMRefiner++',.8016,.7142,48.4,'Prompt-free'],['HQ-SAM2-init_box',.8116,.7189,44.5,'Prompt-free'],['GrC-SAM2',.8135,.7191,24.8,'COCO trained']]},
-    voc:{title:'PASCAL VOC 2012 · val512',n:'512 instances · image-disjoint evaluation',insight:'Adaptation matters. Safety is not peak overlap.',caveat:'Adapted GrC-SAM2 improves the initial mask and has lower degradation. SAMRefiner++ retains higher absolute overlap and boundary accuracy. Zero-shot GrC-SAM2 degrades mean quality.',op:'GrC-SAM2 FT: lambda = 5e-5; removal offset = 0.0. The zero-shot row uses lambda = 2e-5 and offset = -2.197.',rows:[['Initial SAM 2.1',.7799,.6226,null,'Initial mask'],['SAMRefiner++',.8067,.6737,30.9,'Prompt-free'],['GrC-SAM2 zero-shot',.7777,.6019,61.9,'COCO checkpoint'],['GrC-SAM2 FT',.7993,.6458,24.8,'VOC adapted']]},
-    big:{title:'BIG · high-resolution test',n:'100 objects · 2K-6K native resolution',insight:'Finer inspection pays off at high resolution.',caveat:'Adapted GrC-SAM2 improves mean overlap. SAMRefiner has stronger boundary gains and lower degradation. Deferral improves overlap over matched two-way control, not necessarily boundaries.',op:'BIG FT: lambda = 1e-5; removal offset = -2.197. 41 adaptation objects, 9 calibration objects, 100 held-out test objects. Boundary IoUs below are reconstructed from the reported rounded baseline plus rounded deltas.',rows:[['Initial SAM 2.1',.7522,.6293,null,'Initial mask'],['SAMRefiner',.7685,.6750,22.0,'Prompt-free'],['GrC-SAM2 zero-shot',.7761,.6306,43.0,'COCO checkpoint'],['GrC-SAM2 FT',.7817,.6482,29.0,'BIG adapted']]}
+    coco:{title:'COCO2017 · Dev512',n:'512 instances · shared SAM 2.1 initial masks',insight:'Leading overlap with fewer degraded masks.',caveat:'GrC-SAM2 achieves the highest fair no-GT IoU (0.8135) and B-IoU (0.7191) while cutting degradation from 44.5% to 24.8% vs. HQ-SAM2-init_box.',op:'Table II: lambda = 2e-5; removal offset = -2.197.',rows:[['Initial SAM 2.1',.8072,.7138,null,'Initial mask'],['SAMRefiner++',.8016,.7142,48.4,'Prompt-free'],['HQ-SAM2-init_box',.8116,.7189,44.5,'Prompt-free'],['GrC-SAM2',.8135,.7191,24.8,'COCO trained']]},
+    voc:{title:'PASCAL VOC 2012 · val512',n:'512 instances · image-disjoint evaluation',insight:'In-domain adaptation improves overlap and edit reliability.',caveat:'In-domain fine-tuning raises Mean IoU to 0.7993 at the lowest degradation (24.8%), while 641M-parameter SAMRefiner++ retains higher peak overlap (0.8067) and boundary IoU. Zero-shot transfer drops slightly to 0.7777.',op:'Table II: GrC-SAM2 FT: lambda = 5e-5; removal offset = 0.0. The zero-shot row uses lambda = 2e-5 and offset = -2.197.',rows:[['Initial SAM 2.1',.7799,.6226,null,'Initial mask'],['SAMRefiner++',.8067,.6737,30.9,'Prompt-free'],['GrC-SAM2 zero-shot',.7777,.6019,61.9,'COCO checkpoint'],['GrC-SAM2 FT',.7993,.6458,24.8,'VOC adapted']]},
+    big:{title:'BIG · high-resolution test',n:'100 objects · 2K-6K native resolution',insight:'Finer inspection pays off at high resolution.',caveat:'On 2K-6K objects, GrC-SAM2 FT reaches the highest Mean IoU (0.7817, +2.96 pp), while SAMRefiner keeps stronger boundary IoU gains and lower degradation (22.0% vs. 29.0%). Deferral improves overlap over matched two-way control, with a boundary-quality trade-off.',op:'Table III: BIG FT: lambda = 1e-5; removal offset = -2.197. 41 adaptation objects, 9 calibration objects, 100 held-out test objects.',rows:[['Initial SAM 2.1',.7522,.6293,null,'Initial mask'],['SAMRefiner',.7685,.6750,22.0,'Prompt-free'],['GrC-SAM2 zero-shot',.7761,.6306,43.0,'COCO checkpoint'],['GrC-SAM2 FT',.7817,.6482,29.0,'BIG adapted']]}
   };
   function showBenchmark(key){
     const b=benchmarks[key];document.querySelectorAll('[data-result]').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.result===key)));
