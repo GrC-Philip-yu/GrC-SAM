@@ -1,7 +1,7 @@
 from _common import *
 from grc_sam.evaluation import eval_split
 def main():
-    p=parser('Evaluate GrC-SAM on any initial-mask generator manifest')
+    p=parser('Evaluate GrC-SAM2 on any initial-mask generator manifest')
     p.add_argument('--manifest',required=True);p.add_argument('--output',required=True)
     p.add_argument('--variant',choices=['Full','B2','B3']+['A'+str(i) for i in range(1,10)],default='Full')
     p.add_argument('--limit',type=int);p.add_argument('--export-dir');p.add_argument('--neighbor-wake',type=int,default=0)

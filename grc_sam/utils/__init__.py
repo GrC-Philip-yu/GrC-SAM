@@ -1,1 +1,1 @@
-"""GrC-SAM research implementation."""
+"""GrC-SAM2 research implementation."""

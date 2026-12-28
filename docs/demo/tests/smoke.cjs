@@ -90,6 +90,15 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
     for(const n of s.trace)assert.ok(['A','R','D'].includes(n.action));
   }
   check('All saved asset references exist',()=>assert.ok(true));
+  check('GrC-SAM2 branding is consistent',()=>{
+    const html=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+    assert.match(html,/<title>GrC-SAM2/);
+    assert.match(ids.get('baseline-stats').innerHTML,/GrC-SAM2/);
+  });
+  check('Reviewer documents are present',()=>{
+    for(const f of ['GrC_SAM2_Demo_Guide.pdf','assets/paper.pdf','assets/supplementary.pdf'])
+      assert.ok(fs.existsSync(path.join(ROOT,f)),f);
+  });
   const report={status:'PASS',cpu_checks:checks.length,checks,browser_visual_qa:'NOT_RUN: Browser plugin returned no available browsers',model_loads:0,gpu_calls:0,source_model_modifications:0};
   fs.writeFileSync(path.join(ROOT,'TEST_RESULTS.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));

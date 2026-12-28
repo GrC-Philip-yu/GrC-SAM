@@ -1,4 +1,17 @@
-# GrC-SAM
+# GrC-SAM2
+
+**GrC-SAM2: Granularity-Driven Sequential Three-Way Decisions for SAM Mask Refinement**
+
+## Interactive Demo
+
+The [saved-result explorer](docs/demo/) provides interactive initial/final mask
+comparisons, pixel changes, and recorded three-way decisions. It does not run
+live inference. See the [one-page reviewer guide](docs/demo/GrC_SAM2_Demo_Guide.pdf),
+[manuscript](docs/demo/assets/paper.pdf), and
+[supplementary material](docs/demo/assets/supplementary.pdf).
+
+The public model name is **GrC-SAM2**. The existing repository URL and `grc_sam`
+package name remain unchanged so links, imports, and checkpoints stay compatible.
 
 Granular three-way process control for prompt-free mask refinement using a frozen
 SAM 2.1 Hiera-Large backbone, native 64x64 RGB/current/initial-mask child detail,
@@ -19,7 +32,7 @@ weights are not distributed under this repository's MIT license; their licenses 
 The validated environment uses CUDA 12.1, PyTorch 2.5.1, and SAM 2.1 Hiera-Large.
 
 Keep weights outside this source tree: `SAM2_CHECKPOINT` points to the SAM 2.1
-weights; `--checkpoint` points to a trained GrC-SAM checkpoint. Existing checkpoint
+weights; `--checkpoint` points to a trained GrC-SAM2 checkpoint. Existing checkpoint
 filenames can be used unchanged. Parameter keys are preserved and loaded strictly.
 The COCO/VOC/BIG YAML files lock compute-risk scales and removal-logit shifts.
 

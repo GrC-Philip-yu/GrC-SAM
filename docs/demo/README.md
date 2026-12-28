@@ -1,4 +1,4 @@
-# GrC-SAM Research Demo
+# GrC-SAM2 Research Demo
 
 Open `index.html` in a modern browser. No server, account, GPU, model weights,
 package installation, or network access is required for the example explorer.
@@ -6,6 +6,15 @@ package installation, or network access is required for the example explorer.
 This is a **saved-result research demo**, not an online inference endpoint.
 It does not accept arbitrary uploads or simulate model predictions. The upstream
 SAM 2 video demo under `grc-sam/demo` is unrelated and remains unchanged.
+
+## Reviewer documents
+
+- [One-page demo guide](GrC_SAM2_Demo_Guide.pdf)
+- [Manuscript with supplementary material](assets/paper.pdf)
+- [Separate supplementary material](assets/supplementary.pdf)
+
+The public model name is **GrC-SAM2**. The existing GitHub repository URL and
+`grc_sam` Python package name are retained for compatibility.
 
 ## Included interactions
 
@@ -30,23 +39,17 @@ Case-selection is illustrative, not a random evaluation set. Summary benchmark
 metrics come from the current `IEEE/grc-sam-ieee.tex`, not the selected examples.
 The qualitative-run operating point is not claimed to equal the main-table point.
 
-## Hosting and validation
+## Deployment and checks
 
-This directory is self-contained. For GitHub Pages, select the `main` branch
-and `/docs` as the publishing source in repository Settings > Pages.
-The demo will be served at `/GrC-SAM/demo/` on the repository owner's Pages site.
-Uploading the files alone does not enable GitHub Pages.
+For GitHub Pages, select **Deploy from a branch**, branch **main**, folder **/docs**
+in repository Settings > Pages. The expected demo URL uses the existing repository
+address: https://grc-philip-yu.github.io/GrC-SAM/demo/ . Uploading these files alone
+does not activate hosting.
 
-Run the included browser-logic smoke checks with Node.js:
-
-```sh
-node docs/demo/tests/smoke.cjs
-```
-
-These are CPU logic checks with a DOM/canvas stand-in, not real-browser visual QA.
-PNG export is best used over HTTP/HTTPS; browsers may restrict canvas export
-when opening local `file:` URLs. The evidence JSON download remains available.
-No model weights, inference service, or training assets are included.
+Run `node docs/demo/tests/smoke.cjs` from the repository root for the CPU interaction
+checks. These checks use a mock DOM/canvas, not a real-browser visual test.
+Some browsers restrict PNG export for `file://` pages; a local HTTP server avoids
+that browser restriction. No inference service or GPU is required.
 
 The icon bundle is Lucide (ISC license); the bundled Inter font is retained from
 the existing SAM 2 demo. Dataset images retain their original licensing terms;

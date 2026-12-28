@@ -11,7 +11,7 @@ SINGLE_PASS_FROZEN_GFLOPS=1896.7
 def eval_split(model, items, cfg, *, rem_bias=0.0, variant="Full", hook_name=None,
                b3_threshold=0.58, max_pass_seconds=1500.0, return_rows=False,
                export_dir=None, export_limit_traces=None):
-    """Unified evaluator supporting GrC-SAM Full, B2, B3, A1-A9 hooks, B-PSR, Net ADD/REM, and optional mask/trace export."""
+    """Unified evaluator supporting GrC-SAM2 Full, B2, B3, A1-A9 hooks, B-PSR, Net ADD/REM, and optional mask/trace export."""
     model.eval()
     model.refiner._train_forced_defer_keys = None
     eval_cfg = copy.deepcopy(cfg)

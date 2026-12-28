@@ -14,7 +14,7 @@ The font is reused from the existing SAM 2 demo in this workspace.
 
 ## Dataset examples and research material
 
-Images and exported predictions are drawn from the existing GrC-SAM paper
+Images and exported predictions are drawn from the existing GrC-SAM2 paper
 visualization bundle. Original image copyrights remain with their respective
 owners. COCO, PASCAL VOC 2012, and BIG each have their own data-use terms.
 This local demo does not assign a new license to dataset images, manuscript

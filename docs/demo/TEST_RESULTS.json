@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "cpu_checks": 22,
+  "cpu_checks": 24,
   "checks": [
     {
       "name": "Eight real saved examples",
@@ -88,6 +88,14 @@
     },
     {
       "name": "All saved asset references exist",
+      "status": "PASS"
+    },
+    {
+      "name": "GrC-SAM2 branding is consistent",
+      "status": "PASS"
+    },
+    {
+      "name": "Reviewer documents are present",
       "status": "PASS"
     }
   ],

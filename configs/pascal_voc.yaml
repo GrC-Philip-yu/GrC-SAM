@@ -61,7 +61,7 @@ child_boundary_loss_bonus: 2.0
 child_residual_l2_weight: 0.01
 residual_risk_loss_weight: 0.5
 rem_bias: 0.0
-version: GrC-SAM
+version: GrC-SAM2
 training:
   epochs: 3
   lr_old: 0.0001
